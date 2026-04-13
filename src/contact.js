@@ -37,10 +37,10 @@ const contact = (() => {
             <h3>Send us a message</h3>
             <form>
                 <label>Name</label>
-                <input type="text" required>
+                <input type="text" id="name" required>
 
                 <label>Email</label>
-                <input type="email" required>
+                <input type="email" id="email" required>
 
                 <label>Subject</label>
                 <select id="subject" name="subject">
@@ -49,12 +49,12 @@ const contact = (() => {
                     <option value="enquiry">General enquiry</option>
                 </select>
 
-                <label for="guests">Guests</label>
+                <label>Guests</label>
                 <input type="number" id="guests" name="guests" placeholder="2" min="1" max="20" />
                 
                 <label>Message</label>
-                <input type="text" required>
-                <button>Send</button>
+                <input type="text" id="message" required>
+                <button id="sendButton">Send</button>
             </form>
         `;
 
