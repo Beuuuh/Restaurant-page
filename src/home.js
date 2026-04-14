@@ -1,3 +1,5 @@
+import { api } from "./api.js"
+
 const home = (() => {
     const renderIntroduction = () => {
         const div = document.createElement("div");
@@ -25,13 +27,29 @@ const home = (() => {
         document.querySelector("#content").appendChild(div);
     }
 
-    const renderMenuItems = () => {
+    const renderMenuItems = async () => {
+        const meals = await api.getMeals();
+        const container = document.createElement("div");
+        container.setAttribute("class", "menuCards");
         
+        for(let i = 0; i < meals.length - 1; i++) {
+            const card = document.createElement("div");
+            card.setAttribute("class", "item");
+            card.innerHTML = `
+                <img src="${meals[i].strMealThumb}" />
+                <h3 class="title">${meals[i].strMeal}</h3>
+            `;
+
+            container.appendChild(card);
+        }
+
+        document.querySelector("#content").appendChild(container);
     }
 
     return {
         renderIntroduction,
-        renderMenuDescription
+        renderMenuDescription,
+        renderMenuItems
     }
 })()
 
