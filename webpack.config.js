@@ -14,4 +14,12 @@ export default {
       template: "./src/template.html",
     }),
   ],
+  module: {
+    rules: [
+        {
+            test: /\.css$/i,          // pega todo arquivo .css
+            use: ["style-loader", "css-loader"]  // processa nessa ordem
+        }
+    ]
+  }
 };
