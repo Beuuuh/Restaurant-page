@@ -61,10 +61,14 @@ const contact = (() => {
         document.querySelector("#content").appendChild(div);
     }
 
+    const render = () => {
+        renderContactIntroduction();
+        renderCards();
+        renderForms();
+    }
+
     return {
-        renderContactIntroduction,
-        renderCards,
-        renderForms
+        render
     }
 })()
 

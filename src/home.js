@@ -46,10 +46,14 @@ const home = (() => {
         document.querySelector("#content").appendChild(container);
     }
 
+    const render = () => {
+        renderIntroduction();
+        renderMenuDescription();
+        renderMenuItems();
+    }
+
     return {
-        renderIntroduction,
-        renderMenuDescription,
-        renderMenuItems
+        render
     }
 })()
 
