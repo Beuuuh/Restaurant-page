@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap');
+ 
+:root {
+  --red: #C0392B;
+  --red-light: #FDEDEC;
+  --red-dark: #922B21;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #8a8a8a;
+  --paper: #faf9f7;
+  --paper-warm: #f3f0eb;
+  --border: #e0dbd4;
+  --white: #ffffff;
+}
+ 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+ 
+/* ─── HEADER & NAV ─── */
+ 
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+ 
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+ 
+nav::before {
+  content: "桜";
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--red);
+  letter-spacing: 2px;
+}
+ 
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+ 
+nav button {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 7px 22px;
+  border-radius: 2px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+ 
+nav button:hover {
+  border-color: var(--border);
+  color: var(--ink);
+}
+ 
+nav button:active {
+  background: var(--red);
+  color: var(--white);
+  border-color: var(--red);
+}
+ 
+/* ─── CONTENT WRAPPER ─── */
+ 
+#content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+ 
+/* ─── INTRODUCTION (HOME HERO) ─── */
+ 
+.introduction {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 0 4rem;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--border);
+}
+ 
+.introduction::after {
+  content: "和食";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 160px;
+  color: var(--border);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+ 
+.introduction .presentation {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+}
+ 
+.introduction .title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  max-width: 700px;
+}
+ 
+.introduction .slogan {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-muted);
+  letter-spacing: 8px;
+  margin-bottom: 1.5rem;
+}
+ 
+.introduction p {
+  font-size: 18px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  max-width: 420px;
+  margin-bottom: 2.5rem;
+}
+ 
+#reservationButton {
+  align-self: flex-start;
+  padding: 12px 36px;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 2px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+ 
+#reservationButton:hover {
+  background: var(--red-dark);
+}
+ 
+/* ─── MENU DESCRIPTION ─── */
+ 
+.menuDescription {
+  padding: 4rem 0 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+ 
+.menuDescription .presentation {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.75rem;
+}
+ 
+.menuDescription .title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+ 
+.menuDescription p {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  letter-spacing: 6px;
+}
+ 
+/* ─── MENU CARDS ─── */
+ 
+.menuCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding-bottom: 4rem;
+}
+ 
+.menuCards .item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+ 
+.menuCards .item:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+ 
+.menuCards .item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+ 
+.menuCards .item .title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink);
+  padding: 14px 16px 12px;
+  line-height: 1.3;
+}
+ 
+/* ─── CONTACT INTRODUCTION ─── */
+ 
+.contactIntroduction {
+  padding: 5rem 0 3rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.contactIntroduction::after {
+  content: "お問い合わせ";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: var(--border);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  writing-mode: vertical-rl;
+}
+
+@media(max-width: 960px) {
+    .contactIntroduction::after {
+        content: "";
+    }
+}
+ 
+.contactIntroduction .presentation {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1rem;
+}
+ 
+.contactIntroduction .title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 300;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  max-width: 500px;
+}
+ 
+.contactIntroduction p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  max-width: 400px;
+}
+ 
+/* ─── CONTACT INFO CARDS ─── */
+ 
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 2.5rem;
+}
+ 
+.cards .item {
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.25rem;
+}
+ 
+.cards .item h3 {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+ 
+.cards .item p {
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+ 
+.cards .item p:last-child {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+ 
+/* ─── CONTACT FORM ─── */
+ 
+.forms {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem;
+  margin-bottom: 4rem;
+}
+ 
+.forms h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+ 
+.forms h3 + p,
+.forms > p {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 4px;
+  margin-bottom: 1.75rem;
+}
+ 
+.forms form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+ 
+.forms label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+ 
+.forms input[type="text"],
+.forms input[type="email"],
+.forms input[type="number"],
+.forms select,
+.forms textarea {
+  width: 100%;
+  padding: 9px 12px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease;
+  appearance: none;
+}
+ 
+.forms input:focus,
+.forms select:focus,
+.forms textarea:focus {
+  border-color: var(--red);
+}
+ 
+.forms textarea {
+  height: 100px;
+  resize: none;
+  grid-column: 1 / -1;
+}
+ 
+.forms input[type="text"]:nth-of-type(1),
+.forms input[type="email"] {
+  grid-column: span 1;
+}
+ 
+.forms h3,
+.forms > p {
+  grid-column: 1 / -1;
+}
+ 
+#sendButton {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 11px 36px;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 2px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+ 
+#sendButton:hover {
+  background: var(--red-dark);
+}
+ 
+.forms input[type="number"]::-webkit-inner-spin-button,
+.forms input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+}
