@@ -11,22 +11,31 @@ const contact = (() => {
         document.querySelector("#content").appendChild(div);
     }
 
-    const renderCards = (iconPath, theme, paragraph, amount) => {
+    const renderCards = () => {
         const div = document.createElement("div");
         div.setAttribute("class", "cards");
-        
-        for(let i = 0; i < amount - 1; i++) {
-            const div = document.createElement("div");
-            div.setAttribute("class", "item");
-            div.innerHTML = `
-                <img scr="${iconPath}"
-                <h3 class="title">${theme}</h1>
-                <p>${paragraph}</p>
-            `;
-
-            document.querySelector(".cards").appendChild(div);
-        }
-
+        div.innerHTML = `
+            <div class="item">
+                <h3>Address</h3>
+                <p>142 Blossom Street, New York</p>
+                <p>ニューヨーク</p>
+            </div>
+            <div class="item">
+                <h3>Hours</h3>
+                <p>Mon - Fri: 12pm - 10pm</p>
+                <p>営業時間</p>
+            </div>
+            <div class="item">
+                <h3>Phone</h3>
+                <p>+1 (212) 555-0198</p>
+                <p>お電話</p>
+            </div>
+            <div class="item">
+                <h3>Email</h3>
+                <p>hello@sakura-nyc.com</p>
+                <p>メール</p>
+            </div>
+        `;
         document.querySelector("#content").appendChild(div);
     }
 
